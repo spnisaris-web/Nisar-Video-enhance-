@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="stylesheet" href="/static/style.css">
+  <title>Nisar Video Enhance AI</title>
+</head>
+<body>
+<main class="wrap">
+  <header><div class="logo">N</div><div><p class="eyebrow">OPEN-SOURCE VIDEO TOOL</p><h1>Nisar <span>Video Enhance AI</span></h1></div></header>
+  <section class="hero">
+    <span class="pill">FREE • NO COINS • NO SUBSCRIPTION</span>
+    <h2>Make your videos<br><em>look clearer.</em></h2>
+    <p class="muted">Upload a clip up to 1 minute, choose an output resolution, and enhance it.</p>
+  </section>
+  {% with messages = get_flashed_messages() %}{% if messages %}<div class="alert">{% for m in messages %}{{m}}{% endfor %}</div>{% endif %}{% endwith %}
+  <form class="panel" action="/enhance" method="post" enctype="multipart/form-data">
+    <label class="upload"><strong>Choose a video</strong><span>MP4, MOV, MKV or WEBM • Up to 60 seconds</span><input type="file" name="video" accept="video/*" required></label>
+    <label class="field">Output resolution
+      <select name="quality"><option value="720">720p HD</option><option value="1080" selected>1080p Full HD</option><option value="2160">4K Ultra HD</option></select>
+    </label>
+    <button type="submit">Enhance video <b>→</b></button>
+  </form>
+  <p class="fine">This starter uses FFmpeg denoising, sharpening and Lanczos upscaling. It is not yet a neural-network AI restoration model. 4K output may take a long time and needs sufficient server storage and processing power.</p>
+</main>
+</body></html>
